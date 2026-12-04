@@ -1,19 +1,23 @@
+
 package at.ac.technikum.xxoarena;
 
+import at.ac.technikum.xxoarena.controller.GameController;
+import at.ac.technikum.xxoarena.model.Game;
+import at.ac.technikum.xxoarena.view.GameView;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
-        Label label = new Label("Welcome to XXO Arena!");
+        Game game = new Game();
+        GameView view = new GameView();
 
-        StackPane root = new StackPane(label);
-        Scene scene = new Scene(root, 600, 400);
+        new GameController(game, view);
+
+        Scene scene = new Scene(view, 500, 550);
 
         stage.setTitle("XXO Arena");
         stage.setScene(scene);
