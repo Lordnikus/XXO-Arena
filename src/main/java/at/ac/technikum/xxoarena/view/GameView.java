@@ -8,16 +8,31 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 
 public class GameView extends BorderPane {
 
     private final Button[][] cells = new Button[3][3];
     private final Label statusLabel = new Label("Player X's turn");
     private final Button resetButton = new Button("New Game");
+    private final TextArea chatArea = new TextArea();
+    private final TextField chatInput = new TextField();
+    private final Button sendButton = new Button("Send");
 
     public GameView() {
         createLayout();
     }
+
+    public GameView(boolean onlineMode) {
+        createLayout();
+
+        if (onlineMode) {
+            createChat();
+        }
+    }
+
 
     private void createLayout() {
         Label title = new Label("XXO ARENA");
@@ -56,6 +71,40 @@ public class GameView extends BorderPane {
         setBottom(footer);
     }
 
+    private void createChat() {
+        chatArea.setEditable(false);
+        chatArea.setWrapText(true);
+        chatArea.setPrefSize(220, 300);
+
+        chatInput.setPromptText("Message...");
+        chatInput.setPrefWidth(150);
+
+        HBox inputRow = new HBox(5, chatInput, sendButton);
+
+        VBox chatBox = new VBox(10,
+                new Label("Chat"),
+                chatArea,
+                inputRow
+        );
+
+        chatBox.setPadding(new Insets(10));
+        setRight(chatBox);
+    }
+
+    public TextField getChatInput() {
+        return chatInput;
+    }
+
+    public Button getSendButton() {
+        return sendButton;
+    }
+
+    public void addChatMessage(String message) {
+        chatArea.appendText(message + "\n");
+    }
+
+
+
     public Button getCellButton(int row, int col) {
         return cells[row][col];
     }
@@ -71,4 +120,8 @@ public class GameView extends BorderPane {
     public void setStatusText(String text) {
         statusLabel.setText(text);
     }
+
+
+
+
 }

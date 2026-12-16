@@ -16,7 +16,7 @@ public final class Protocol {
 
     static final char EMPTY_CELL = '-';
     private static final int CELL_COUNT = 9;
-
+    static final String CHAT = "CHAT";
     private Protocol() {
     }
 

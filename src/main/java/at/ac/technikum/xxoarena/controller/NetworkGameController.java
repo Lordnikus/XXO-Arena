@@ -44,6 +44,9 @@ public class NetworkGameController implements GameClientListener {
                 client.sendReset();
             }
         });
+
+        view.getSendButton().setOnAction(event -> sendChatMessage());
+        view.getChatInput().setOnAction(event -> sendChatMessage());
     }
 
     private void handleCellClick(int row, int col) {
@@ -121,5 +124,22 @@ public class NetworkGameController implements GameClientListener {
             case O_WINS -> myMark == 'O' ? "You win!" : "You lose!";
             case DRAW -> "It's a draw!";
         };
+    }
+
+
+    private void sendChatMessage() {
+        String message = view.getChatInput().getText().trim();
+
+        if (message.isEmpty()) {
+            return;
+        }
+
+        client.sendChatMessage(message);
+        view.getChatInput().clear();
+    }
+
+    @Override
+    public void onChatMessage(String message) {
+        Platform.runLater(() -> view.addChatMessage(message));
     }
 }

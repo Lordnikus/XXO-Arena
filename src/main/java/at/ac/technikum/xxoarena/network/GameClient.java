@@ -51,6 +51,15 @@ public class GameClient implements Closeable {
         send(Protocol.RESET);
     }
 
+
+    public void sendChatMessage(String message) {
+        if (message == null || message.isBlank()) {
+            return;
+        }
+
+        send(Protocol.CHAT + " " + message.trim());
+    }
+
     private void send(String message) {
         if (out != null && !closed) {
             out.println(message);
@@ -84,6 +93,7 @@ public class GameClient implements Closeable {
             case Protocol.STATE -> handleState(payload);
             case Protocol.ERROR -> listener.onServerError(payload);
             case Protocol.OPPONENT_LEFT -> listener.onOpponentLeft();
+            case Protocol.CHAT -> listener.onChatMessage(payload);
             default -> System.err.println("Unknown message from server: " + message);
         }
     }

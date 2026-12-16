@@ -56,7 +56,7 @@ public class NetworkApp extends Application {
     }
 
     private void connect(String host, int port) {
-        GameView gameView = new GameView();
+        GameView gameView = new GameView(true);
         NetworkGameController gameController = new NetworkGameController(gameView);
 
         Task<Void> connectTask = new Task<>() {
@@ -69,7 +69,7 @@ public class NetworkApp extends Application {
 
         connectTask.setOnSucceeded(event -> {
             controller = gameController;
-            stage.setScene(new Scene(gameView, 500, 550));
+            stage.setScene(new Scene(gameView, 750, 550));
         });
         connectTask.setOnFailed(event -> {
             stopServer();
