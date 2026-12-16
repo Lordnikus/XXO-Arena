@@ -13,4 +13,6 @@ public interface GameClientListener {
     void onOpponentLeft();
 
     void onConnectionLost();
+
+    void onChatMessage(String message);
 }

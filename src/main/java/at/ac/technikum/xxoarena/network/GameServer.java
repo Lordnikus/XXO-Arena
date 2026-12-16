@@ -72,9 +72,26 @@ public class GameServer implements Runnable, Closeable {
         switch (parts[0]) {
             case Protocol.MOVE -> handleMove(player, parts);
             case Protocol.RESET -> handleReset(player);
+            case Protocol.CHAT -> handleChat(player, message);
             default -> player.send(Protocol.ERROR + " Unknown command: " + parts[0]);
         }
     }
+
+    private void handleChat(ClientHandler player, String message) {
+        if (players.size() < MAX_PLAYERS) {
+            player.send(Protocol.ERROR + " Waiting for opponent");
+            return;
+        }
+
+        String text = message.substring(Protocol.CHAT.length()).trim();
+
+        if (text.isEmpty()) {
+            return;
+        }
+
+        broadcast(Protocol.CHAT + " " + player.getMark() + " " + text);
+    }
+
 
     private void handleMove(ClientHandler player, String[] parts) {
         if (players.size() < MAX_PLAYERS) {
